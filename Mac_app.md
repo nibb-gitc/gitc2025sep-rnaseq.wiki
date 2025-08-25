@@ -50,6 +50,7 @@ wget http://ccb.jhu.edu/software/stringtie/dl/prepDE.py3
 ```
 で保存。この「prepDE.py」「prepDE.py3」**そのもの**がソフトウェアとなっている
 
+---
 
 0. [Trinityrnaseq](https://github.com/trinityrnaseq/trinityrnaseq/wiki)
 * このアプリケーションはパソコンでの動作を推奨しませんのでインストールは不要です

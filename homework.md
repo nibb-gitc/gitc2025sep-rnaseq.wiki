@@ -34,7 +34,7 @@
 
 トレーニングコースでのほとんどの操作はUNIX環境のコマンドラインで行います。UNIXのコマンドライン操作に慣れ、基本的なコマンドは把握しておいて下さい。トレーニングコース準備編のUNIX入門を全て把握する事が理想ではありますが、短期間で完全にマスターする事は困難です。本コース受講に際しては、最低限以下の内容までは把握して臨んでください。
 
-* [UNIX基本コマンド（コーステキスト）]()
+* [UNIX基本コマンド（コーステキスト）](https://github.com/nibb-unix/gitc202508-unix/blob/main/textbook/1_unix.pdf)
 （Web上で開くよりもダウンロードを推奨）
 
 1. UNIXの階層型ディレクトリの構造を理解する。（上記テキスト p.7-10上に該当）
@@ -59,11 +59,11 @@ man
 ## NGS基本フォーマット・基本ツールに関する宿題
 
 1. 以下の問題資料中で空欄となっているデータフォーマット名を埋めて完成させよ
-* [問題資料]()
+* [問題資料](https://github.com/nibb-gitc/gitc2025sep-rnaseq/blob/main/documents/homework_ngsE.pdf)
 
 * 参考資料
-    + [NGS基本データフォーマット（コーステキスト）]()
-    + [クオリティコントロールとNGS基本ツール（コーステキスト）]()
+    + [NGS基本データフォーマット（コーステキスト）](https://github.com/nibb-unix/gitc202508-unix/blob/main/textbook/4_format.pdf)
+    + [クオリティコントロールとNGS基本ツール（コーステキスト）](https://github.com/nibb-unix/gitc202508-unix/blob/main/textbook/5_ngs.pdf)
 
 2. RNA-seq解析ソフトウェア「bowtie2」と「samtools」はそれぞれ何の目的で使われるものか、上記のコーステキストと併せて下記の公式マニュアルも参照して理解しておくこと
 * [bowtie2](https://bowtie-bio.sourceforge.net/bowtie2/manual.shtml)
@@ -81,7 +81,7 @@ IGV (NGSデータ可視化ソフトウェア)実習は自身で用意してい�
 
 トレーニングコースNGS解析入門のR入門を参考にしてください。
 
-* [R入門（コーステキスト）]()
+* [R入門（コーステキスト）](https://github.com/nibb-unix/gitc202508-unix/blob/main/textbook/2_R.pdf)
 
 習熟度の目安としては、plotによる散布図の作製まで（R入門 コーステキスト p.1-39上に該当）は最低限マスターしておくこと。
 

@@ -103,7 +103,7 @@ IGV (NGSデータ可視化ソフトウェア)実習は自身で用意してい�
 
     とスムーズです。
     * 参考となるコードは[前回のコースの演習問題](https://github.com/nibb-gitc/gitc2024jul-rnaseq/wiki/ex601)で予習できます。
-    * 上記演習問題で使用するデータ([Sato_A_thaliana-P_syringae_arvRpt2_6h_expRatio_small.txt]())
+    * 上記演習問題で使用するデータ([Sato_A_thaliana-P_syringae_arvRpt2_6h_expRatio_small.txt](https://github.com/nibb-gitc/gitc2025sep-rnaseq/blob/main/textbook/Sato_A_thaliana-P_syringae_arvRpt2_6h_expRatio_small.txt))
 
 
 ## Gene Ontology に関する宿題

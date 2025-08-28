@@ -53,18 +53,18 @@ SRR13253056.fastq  FASTQ   DNA   49,715,187  3,778,354,212       76       76    
 SRR13253057.fastq  FASTQ   DNA   45,508,973  3,458,681,948       76       76       76  76  76  76        0   76   92.57   89.38  44.46
 ```
 
-このままだとdata量が多く解析時間がかかるので、今回は以下seqkitを用いたシェルスクリプトでフォルダー内にある各fastqファイルを10M readとなるようサンプリングした。
+このままだとdata量が多く解析時間がかかるので、今回は以下seqkitを用いたシェルスクリプトでフォルダー内にある各fastqファイルを2M readとなるようサンプリングした。
 ```
-for file in *.fastq; do seqkit sample -n 10000000 "$file" -o "${file%.fastq}_10M.fastq"; done
+for file in *.fastq; do seqkit sample -n 2000000 "$file" -o "${file%.fastq}_2M.fastq"; done
 ```
 以下が得られる。
 ```
-SRR13253052_10M.fastq
-SRR13253053_10M.fastq
-SRR13253054_10M.fastq
-SRR13253055_10M.fastq
-SRR13253056_10M.fastq
-SRR13253057_10M.fastq
+SRR13253052_2M.fastq
+SRR13253053_2M.fastq
+SRR13253054_2M.fastq
+SRR13253055_2M.fastq
+SRR13253056_2M.fastq
+SRR13253057_2M.fastq
 ```
 
 これらのdataを用いて、cutadapt -> HISAT2 -> StringTie -> edgeR のパイプラインで新規トランスクリプトの発見も含めて、DEG (differential expressed genes)を明らかにせよ。
@@ -76,12 +76,12 @@ Input reads
 (ファイルは、~/gitc/data/KY/genome_base/case2_renew　にある)
 
 
-* condition control(Pplus_Feplus39_hours) rep1　SRR13253052_10M.fastq
-* condition control(Pplus_Feplus39_hours) rep2　SRR13253053_10M.fastq
-* condition control(Pplus_Feplus39_hours) rep3　SRR13253054_10M.fastq
-* condition Fe deficiency (Pplus_Feminus_39hours) rep1　SRR13253055_10M.fastq
-* condition Fe deficiency (Pplus_Feminus_39hours) rep2　SRR13253056_10M.fastq
-* condition Fe deficiency (Pplus_Feminus_39hours) rep3　SRR13253057_10M.fastq
+* condition control(Pplus_Feplus39_hours) rep1　SRR13253052_2M.fastq
+* condition control(Pplus_Feplus39_hours) rep2　SRR13253053_2M.fastq
+* condition control(Pplus_Feplus39_hours) rep3　SRR13253054_2M.fastq
+* condition Fe deficiency (Pplus_Feminus_39hours) rep1　SRR13253055_2M.fastq
+* condition Fe deficiency (Pplus_Feminus_39hours) rep2　SRR13253056_2M.fastq
+* condition Fe deficiency (Pplus_Feminus_39hours) rep3　SRR13253057_2M.fastq
 
 Reference
 
@@ -113,12 +113,12 @@ adapter配列の残存やシーケンスクオリティーの画一化のため�
 -o 出力ファイル名
 
 ```
-cutadapt -q 30 -O 7 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC --minimum-length 50 -o SRR13253052_10M.fastq.clnq_30_7_50.fastq SRR13253052_10M.fastq
-cutadapt -q 30 -O 7 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC --minimum-length 50 -o SRR13253053_10M.fastq.clnq_30_7_50.fastq SRR13253053_10M.fastq
-cutadapt -q 30 -O 7 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC --minimum-length 50 -o SRR13253054_10M.fastq.clnq_30_7_50.fastq SRR13253054_10M.fastq
-cutadapt -q 30 -O 7 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC --minimum-length 50 -o SRR13253055_10M.fastq.clnq_30_7_50.fastq SRR13253055_10M.fastq
-cutadapt -q 30 -O 7 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC --minimum-length 50 -o SRR13253056_10M.fastq.clnq_30_7_50.fastq SRR13253056_10M.fastq
-cutadapt -q 30 -O 7 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC --minimum-length 50 -o SRR13253057_10M.fastq.clnq_30_7_50.fastq SRR13253057_10M.fastq
+cutadapt -q 30 -O 7 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC --minimum-length 50 -o SRR13253052_2M.fastq.clnq_30_7_50.fastq SRR13253052_2M.fastq
+cutadapt -q 30 -O 7 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC --minimum-length 50 -o SRR13253053_2M.fastq.clnq_30_7_50.fastq SRR13253053_2M.fastq
+cutadapt -q 30 -O 7 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC --minimum-length 50 -o SRR13253054_2M.fastq.clnq_30_7_50.fastq SRR13253054_2M.fastq
+cutadapt -q 30 -O 7 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC --minimum-length 50 -o SRR13253055_2M.fastq.clnq_30_7_50.fastq SRR13253055_2M.fastq
+cutadapt -q 30 -O 7 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC --minimum-length 50 -o SRR13253056_2M.fastq.clnq_30_7_50.fastq SRR13253056_2M.fastq
+cutadapt -q 30 -O 7 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC --minimum-length 50 -o SRR13253057_2M.fastq.clnq_30_7_50.fastq SRR13253057_2M.fastq
 ```
 
 参考）以下のシェルスクリプトでフォルダー内にある全fastqファイルを対象にcutadaptにかけられる。
@@ -161,17 +161,17 @@ hisat2-build genome.fa genome
 
 
 ```
-$ hisat2 -p 4 --dta -x genome -U SRR13253052_10M.fastq.clnq_30_7_50.fastq -S SRR13253052.sam
+$ hisat2 -p 4 --dta -x genome -U SRR13253052_2M.fastq.clnq_30_7_50.fastq -S SRR13253052.sam
 ```
 
 他の５つも同様に。
 
 ```
-$ hisat2 -p 4 --dta -x genome -U SRR13253053_10M.fastq.clnq_30_7_50.fastq -S SRR13253053.sam
-$ hisat2 -p 4 --dta -x genome -U SRR13253054_10M.fastq.clnq_30_7_50.fastq -S SRR13253054.sam
-$ hisat2 -p 4 --dta -x genome -U SRR13253055_10M.fastq.clnq_30_7_50.fastq -S SRR13253055.sam
-$ hisat2 -p 4 --dta -x genome -U SRR13253056_10M.fastq.clnq_30_7_50.fastq -S SRR13253056.sam
-$ hisat2 -p 4 --dta -x genome -U SRR13253057_10M.fastq.clnq_30_7_50.fastq -S SRR13253057.sam
+$ hisat2 -p 4 --dta -x genome -U SRR13253053_2M.fastq.clnq_30_7_50.fastq -S SRR13253053.sam
+$ hisat2 -p 4 --dta -x genome -U SRR13253054_2M.fastq.clnq_30_7_50.fastq -S SRR13253054.sam
+$ hisat2 -p 4 --dta -x genome -U SRR13253055_2M.fastq.clnq_30_7_50.fastq -S SRR13253055.sam
+$ hisat2 -p 4 --dta -x genome -U SRR13253056_2M.fastq.clnq_30_7_50.fastq -S SRR13253056.sam
+$ hisat2 -p 4 --dta -x genome -U SRR13253057_2M.fastq.clnq_30_7_50.fastq -S SRR13253057.sam
 ```
 
 *-p は使うCPU coreを指定するオプション。使用するコンピュータのスペックに合わせて。
@@ -185,7 +185,7 @@ hisat2実行時にmappning stats情報がreportされる。これは記録して
 また後述のmultiqcで、さらにまとめたreportを得ることもできる。
 
 ```
-$ hisat2 -p 4 --dta --new-summary --summary-file SRR13253052.summary -x genome -U SRR13253052_10M.fastq.clnq_30_7_50.fastq -S SRR13253052.sam
+$ hisat2 -p 4 --dta --new-summary --summary-file SRR13253052.summary -x genome -U SRR13253052_2M.fastq.clnq_30_7_50.fastq -S SRR13253052.sam
 ```
 
 ### Hisat2 stats summarize (参考）
@@ -266,12 +266,12 @@ stringtie --merge -p 4 -G genes.gtf -o stringtie_merged_no_e.gtf sample.list
 gffcompareを使って、stringtie mergeによって追加されたgtf情報を確認
 
 ```
-gffcompare -r genes.gtf -o 10M_merged_compare stringtie_merged_no_e.gtf
+gffcompare -r genes.gtf -o 2M_merged_compare stringtie_merged_no_e.gtf
 ```
 merged.statsを見る、以下新規に1790のexonが見出されている。
 ```
 # gffcompare v0.12.2 | Command line was:
-#gffcompare -r genes.gtf -o 10M_merged_compare stringtie_merged_no_e.gtf
+#gffcompare -r genes.gtf -o 2M_merged_compare stringtie_merged_no_e.gtf
 #
 
 #= Summary for dataset: stringtie_merged_no_e.gtf 

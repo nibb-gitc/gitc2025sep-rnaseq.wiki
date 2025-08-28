@@ -26,6 +26,7 @@ $ prefetch GSE163190
 個々のSRAファイルは以下、sratoolsのfastq-dumpコマンドにより、fastqに変換出来る。
 
 ここではSRR13253052からSRR13253057までの6データをfastqにした。
+fastqファイルはそれぞれ1つずつ得られるためsingle readのdataと分かる。
 
 ```
 $ fastq-dump SRR13253052.sra
@@ -41,7 +42,7 @@ SRR13253055-SRR13253057の3サンプルがFe欠乏処理したものとなる、
 
 seqkit statsで以下のstatisticsが確認出来る。
 
-以下のfastqファイルが得られていること、76baseのsingle readのデータであることが分かる。
+以下のfastqファイルが得られていること、76baseのread長のデータであることが分かる。
 ```
 file               format  type    num_seqs        sum_len  min_len  avg_len  max_len  Q1  Q2  Q3  sum_gap  N50  Q20(%)  Q30(%)  GC(%)
 SRR13253052.fastq  FASTQ   DNA   47,808,882  3,633,475,032       76       76       76  76  76  76        0   76   92.56   89.35  44.93

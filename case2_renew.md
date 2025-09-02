@@ -235,22 +235,22 @@ less コマンドでstringtie_count_no_e/SRR13253052/SRR13253052.gtf 等gtfの�
 出力されたgtfファイルのリストを作成
 sample.list
 ```
-stringtie_count_no_e/SRR13253052/SRR13253052.gtf SRR13253052.sorted.bam
-stringtie_count_no_e/SRR13253053/SRR13253053.gtf SRR13253053.sorted.bam
-stringtie_count_no_e/SRR13253054/SRR13253054.gtf SRR13253054.sorted.bam
-stringtie_count_no_e/SRR13253055/SRR13253055.gtf SRR13253055.sorted.bam
-stringtie_count_no_e/SRR13253056/SRR13253056.gtf SRR13253056.sorted.bam
-stringtie_count_no_e/SRR13253057/SRR13253057.gtf SRR13253057.sorted.bam
+stringtie_count_no_e/SRR13253052/SRR13253052.gtf
+stringtie_count_no_e/SRR13253053/SRR13253053.gtf
+stringtie_count_no_e/SRR13253054/SRR13253054.gtf
+stringtie_count_no_e/SRR13253055/SRR13253055.gtf
+stringtie_count_no_e/SRR13253056/SRR13253056.gtf
+stringtie_count_no_e/SRR13253057/SRR13253057.gtf
 ```
 ここではcommand user interfaceで以下の流れで作製（環境に合わせディレクトリーの指定に間違いがないか注意)
 ```
 emacs sample.list
-stringtie_count_no_e/SRR13253052/SRR13253052.gtf SRR13253052.sorted.bam
-stringtie_count_no_e/SRR13253053/SRR13253053.gtf SRR13253053.sorted.bam
-stringtie_count_no_e/SRR13253054/SRR13253054.gtf SRR13253054.sorted.bam
-stringtie_count_no_e/SRR13253055/SRR13253055.gtf SRR13253055.sorted.bam
-stringtie_count_no_e/SRR13253056/SRR13253056.gtf SRR13253056.sorted.bam
-stringtie_count_no_e/SRR13253057/SRR13253057.gtf SRR13253057.sorted.bam
+stringtie_count_no_e/SRR13253052/SRR13253052.gtf
+stringtie_count_no_e/SRR13253053/SRR13253053.gtf
+stringtie_count_no_e/SRR13253054/SRR13253054.gtf
+stringtie_count_no_e/SRR13253055/SRR13253055.gtf
+stringtie_count_no_e/SRR13253056/SRR13253056.gtf
+stringtie_count_no_e/SRR13253057/SRR13253057.gtf
 C-x C-c　←ctrlキーを押しながらxおよびc
 y ←で確認
 ```

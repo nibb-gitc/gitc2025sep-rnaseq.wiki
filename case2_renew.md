@@ -268,38 +268,38 @@ gffcompareを使って、stringtie mergeによって追加されたgtf情報を�
 ```
 gffcompare -r genes.gtf -o 2M_merged_compare stringtie_merged_no_e.gtf
 ```
-merged.statsを見る、以下新規に1790のexonが見出されている。
+2M_merged_compare.statsを見る、以下新規に414のexonが見出されている。
 ```
-# gffcompare v0.12.2 | Command line was:
+# gffcompare v0.12.6 | Command line was:
 #gffcompare -r genes.gtf -o 2M_merged_compare stringtie_merged_no_e.gtf
 #
 
 #= Summary for dataset: stringtie_merged_no_e.gtf 
-#     Query mRNAs :   54356 in   32992 loci  (42741 multi-exon transcripts)
-#            (10303 multi-transcript loci, ~1.6 transcripts per locus)
+#     Query mRNAs :   45584 in   33257 loci  (34062 multi-exon transcripts)
+#            (7709 multi-transcript loci, ~1.4 transcripts per locus)
 # Reference mRNAs :   41611 in   33350 loci  (30130 multi-exon)
-# Super-loci w/ reference transcripts:    32800
+# Super-loci w/ reference transcripts:    33202
 #-----------------| Sensitivity | Precision  |
-        Base level:   100.0     |    97.5    |
-        Exon level:    99.0     |    89.5    |
-      Intron level:   100.0     |    93.4    |
-Intron chain level:   100.0     |    70.5    |
-  Transcript level:    99.8     |    76.4    |
-       Locus level:    99.9     |    99.3    |
+        Base level:   100.0     |    99.3    |
+        Exon level:    99.5     |    96.0    |
+      Intron level:   100.0     |    98.1    |
+Intron chain level:   100.0     |    88.4    |
+  Transcript level:    99.9     |    91.2    |
+       Locus level:    99.9     |    99.8    |
 
      Matching intron chains:   30127
-       Matching transcripts:   41536
-              Matching loci:   33313
+       Matching transcripts:   41553
+              Matching loci:   33324
 
           Missed exons:       0/169268	(  0.0%)
-           Novel exons:    1790/190560	(  0.9%)
+           Novel exons:     414/174554	(  0.2%)
         Missed introns:       0/127896	(  0.0%)
-         Novel introns:    1990/136988	(  1.5%)
+         Novel introns:     427/130331	(  0.3%)
            Missed loci:       0/33350	(  0.0%)
-            Novel loci:     192/32992	(  0.6%)
+            Novel loci:      55/33257	(  0.2%)
 
- Total union super-loci across all input datasets: 32992 
-54356 out of 54356 consensus transcripts written in 10M_merged_compare.annotated.gtf (0 discarded as redundant)
+ Total union super-loci across all input datasets: 33257 
+45584 out of 45584 consensus transcripts written in 2M_merged_compare.annotated.gtf (0 discarded as redundant)
 ```
 
 ## Transcript quantification with StringTie

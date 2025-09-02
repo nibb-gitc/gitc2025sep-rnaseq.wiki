@@ -161,17 +161,17 @@ hisat2-build genome.fa genome
 
 
 ```
-$ hisat2 -p 4 --dta -x genome -U SRR13253052_2M.fastq.clnq_30_7_50.fastq -S SRR13253052.sam
+hisat2 -p 4 --dta -x genome -U SRR13253052_2M.fastq.clnq_30_7_50.fastq -S SRR13253052.sam
 ```
 
 他の５つも同様に。
 
 ```
-$ hisat2 -p 4 --dta -x genome -U SRR13253053_2M.fastq.clnq_30_7_50.fastq -S SRR13253053.sam
-$ hisat2 -p 4 --dta -x genome -U SRR13253054_2M.fastq.clnq_30_7_50.fastq -S SRR13253054.sam
-$ hisat2 -p 4 --dta -x genome -U SRR13253055_2M.fastq.clnq_30_7_50.fastq -S SRR13253055.sam
-$ hisat2 -p 4 --dta -x genome -U SRR13253056_2M.fastq.clnq_30_7_50.fastq -S SRR13253056.sam
-$ hisat2 -p 4 --dta -x genome -U SRR13253057_2M.fastq.clnq_30_7_50.fastq -S SRR13253057.sam
+hisat2 -p 4 --dta -x genome -U SRR13253053_2M.fastq.clnq_30_7_50.fastq -S SRR13253053.sam
+hisat2 -p 4 --dta -x genome -U SRR13253054_2M.fastq.clnq_30_7_50.fastq -S SRR13253054.sam
+hisat2 -p 4 --dta -x genome -U SRR13253055_2M.fastq.clnq_30_7_50.fastq -S SRR13253055.sam
+hisat2 -p 4 --dta -x genome -U SRR13253056_2M.fastq.clnq_30_7_50.fastq -S SRR13253056.sam
+hisat2 -p 4 --dta -x genome -U SRR13253057_2M.fastq.clnq_30_7_50.fastq -S SRR13253057.sam
 ```
 
 *-p は使うCPU coreを指定するオプション。使用するコンピュータのスペックに合わせて。
@@ -185,14 +185,14 @@ hisat2実行時にmappning stats情報がreportされる。これは記録して
 また後述のmultiqcで、さらにまとめたreportを得ることもできる。
 
 ```
-$ hisat2 -p 4 --dta --new-summary --summary-file SRR13253052.summary -x genome -U SRR13253052_2M.fastq.clnq_30_7_50.fastq -S SRR13253052.sam
+hisat2 -p 4 --dta --new-summary --summary-file SRR13253052.summary -x genome -U SRR13253052_2M.fastq.clnq_30_7_50.fastq -S SRR13253052.sam
 ```
 
 ### Hisat2 stats summarize (参考）
 multiqcを利用すると以下が可能である。
 
 ```
-$multiqc -d .
+multiqc -d .
 ```
 で、カレントディレクトリーにあるstats情報を認識し、集計したhtmlファイル等が得られる。
 https://multiqc.info/docs/#hisat2
@@ -222,12 +222,12 @@ done
 ## Transcript assembly and quantification with StringTie
 ここでは-eは付けず、-Gで指定したgtfファイルに記載の遺伝子モデルに加え、新規な遺伝子の発見もおこなう。
 ```
-$ stringtie -p 4 -G genes.gtf -o stringtie_count_no_e/SRR13253052/SRR13253052.gtf SRR13253052.sorted.bam
-$ stringtie -p 4 -G genes.gtf -o stringtie_count_no_e/SRR13253053/SRR13253053.gtf SRR13253053.sorted.bam
-$ stringtie -p 4 -G genes.gtf -o stringtie_count_no_e/SRR13253054/SRR13253054.gtf SRR13253054.sorted.bam
-$ stringtie -p 4 -G genes.gtf -o stringtie_count_no_e/SRR13253055/SRR13253055.gtf SRR13253055.sorted.bam
-$ stringtie -p 4 -G genes.gtf -o stringtie_count_no_e/SRR13253056/SRR13253056.gtf SRR13253056.sorted.bam
-$ stringtie -p 4 -G genes.gtf -o stringtie_count_no_e/SRR13253057/SRR13253057.gtf SRR13253057.sorted.bam
+stringtie -p 4 -G genes.gtf -o stringtie_count_no_e/SRR13253052/SRR13253052.gtf SRR13253052.sorted.bam
+stringtie -p 4 -G genes.gtf -o stringtie_count_no_e/SRR13253053/SRR13253053.gtf SRR13253053.sorted.bam
+stringtie -p 4 -G genes.gtf -o stringtie_count_no_e/SRR13253054/SRR13253054.gtf SRR13253054.sorted.bam
+stringtie -p 4 -G genes.gtf -o stringtie_count_no_e/SRR13253055/SRR13253055.gtf SRR13253055.sorted.bam
+stringtie -p 4 -G genes.gtf -o stringtie_count_no_e/SRR13253056/SRR13253056.gtf SRR13253056.sorted.bam
+stringtie -p 4 -G genes.gtf -o stringtie_count_no_e/SRR13253057/SRR13253057.gtf SRR13253057.sorted.bam
 ```
 
 less コマンドでstringtie_count_no_e/SRR13253052/SRR13253052.gtf 等gtfの中身を確認しておく。
@@ -305,12 +305,12 @@ Intron chain level:   100.0     |    70.5    |
 ## Transcript quantification with StringTie
 再度、この新しいgtfファイルをrefとして、今度は-eを付加してカウントさせる。
 ```
-$ stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/SRR13253052/SRR13253052.gtf SRR13253052.sorted.bam
-$ stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/SRR13253053/SRR13253053.gtf SRR13253053.sorted.bam
-$ stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/SRR13253054/SRR13253054.gtf SRR13253054.sorted.bam
-$ stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/SRR13253055/SRR13253055.gtf SRR13253055.sorted.bam
-$ stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/SRR13253056/SRR13253056.gtf SRR13253056.sorted.bam
-$ stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/SRR13253057/SRR13253057.gtf SRR13253057.sorted.bam
+stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/SRR13253052/SRR13253052.gtf SRR13253052.sorted.bam
+stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/SRR13253053/SRR13253053.gtf SRR13253053.sorted.bam
+stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/SRR13253054/SRR13253054.gtf SRR13253054.sorted.bam
+stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/SRR13253055/SRR13253055.gtf SRR13253055.sorted.bam
+stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/SRR13253056/SRR13253056.gtf SRR13253056.sorted.bam
+stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/SRR13253057/SRR13253057.gtf SRR13253057.sorted.bam
 ```
 
 ## Build count matrix
@@ -318,7 +318,7 @@ $ stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/SRR1325305
 prepDE.pyあるいはprepDE.py3 を使う。(stringtie開発者がedgeR / DEseq2用に提供)
 
 ```
-$ prepDE.py3 -i stringtie_count_e
+prepDE.py3 -i stringtie_count_e
 ```
 
 Results => transcript_count_matrix.csv, gene_count_matrix.csv

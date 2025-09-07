@@ -19,6 +19,7 @@
 * [[ex501]] -- Genome-based RNA-seq pipeline (mapping and counting)
 
 ### 多変量解析 6
+* [[ex600]] -- 距離尺度
 * [[ex601]] -- 階層クラスタリング、PCA
 * [[ex602]] -- MDSによる可視化
 * [[ex603]] -- k-means法による次元圧縮

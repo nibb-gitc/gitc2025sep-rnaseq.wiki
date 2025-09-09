@@ -13,14 +13,14 @@
 1. パッケージの行を選択
 1. 「依存パッケージも含める」にチェック
 1. 「選択をインストール」
-1. （全部で9つのパッケージが必要なので9回繰り返す）
+1. （全部で10個のパッケージが必要なので10回繰り返す）
 
 インストール結果やエラーなどは、Rのコマンド画面に出る
 
 #### プランB：CRANパッケージ　コマンドで一括インストール
 
 ```
-> install.packages(c("coop", "dendextend", "gplots", "ggnewscale", "ggridges", "ggupset", "rgl", "Rtsne", "umap", "devtools"), dependencies = TRUE)
+> install.packages(c("coop", "dendextend", "gplots", "ggnewscale", "ggridges", "ggupset", "rgl", "Rtsne", "umap", "devtools", "stringdist"), dependencies = TRUE)
 
 ```
 
@@ -50,7 +50,7 @@
 > library(devtools)
 > install_github("ctlab/fgsea")
 > install_github("jeroen/jsonlite")
-> BiocManager::install(c("edgeR", "topGO", "Rgraphviz", "AnnotationHub", "clusterProfiler", "GOSemSim"))
+> BiocManager::install(c("edgeR", "Rgraphviz", "AnnotationHub", "clusterProfiler", "GOSemSim"))
 > BiocManager::install(c("GenomeInfoDbData", "org.Mm.eg.db", "org.Sc.sgd.db"))
 ```
 

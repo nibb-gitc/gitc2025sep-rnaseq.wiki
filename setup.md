@@ -35,10 +35,10 @@
         * ggupset
         * rgl  (インストールできない時は先に Xquartz https://www.xquartz.org/ をインストールする(Mac))
         * Rtsne
-        * umap<br>
+        * umap
+        * stringdigest<br>
       * Bioconductor パッケージ
         * edgeR
-        * topGO
         * Rgraphviz
         * AnnotationHub
         * fgsea

@@ -327,6 +327,9 @@ less コマンドで確認
 
 
 ## DEG test using edgeR
+
+例）　data setやツールversionの違いのため結果は異なります。
+　　
 ```R
 > library(edgeR)
 > dat <- read.csv("gene_count_matrix.csv",row.names=1)

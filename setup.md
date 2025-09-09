@@ -36,7 +36,7 @@
         * rgl  (インストールできない時は先に Xquartz https://www.xquartz.org/ をインストールする(Mac))
         * Rtsne
         * umap
-        * stringdigest<br>
+        * **stringdigest**<br>
       * Bioconductor パッケージ
         * edgeR
         * Rgraphviz

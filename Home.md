@@ -35,6 +35,7 @@
 * 5. [[RNA-seq：ゲノムベース (RNA-seq analysis pipeline: Genome-based)|https://github.com/nibb-gitc/gitc2025sep-rnaseq/blob/main/textbook/5_RNA-Seq%20genome%20base.pdf]]
 * 6. [RNA-seq：_de novo_ & single cell (RNA-seq analysis pipeline: _de novo_)](https://github.com/nibb-gitc/gitc2025sep-rnaseq/blob/main/textbook/6_GITC2025Mar-RNAseqDeNovo_HO.pdf)
 * 7. [[多変量解析 (Multivariate analysis)|https://github.com/nibb-gitc/gitc2025sep-rnaseq/blob/main/textbook/7_%E5%A4%9A%E5%A4%89%E9%87%8F%E8%A7%A3%E6%9E%90_2025_2nd_RNA-seq%E5%85%A5%E9%96%80_handout.pdf]]
+    * data/MS/dataset の Sato_A_thaliana-P_syringae_arvRpt2_6h_expRatio_small.docx を [[(こちら)|https://github.com/nibb-gitc/gitc2025sep-rnaseq/blob/main/textbook/Sato_A_thaliana-P_syringae_arvRpt2_6h_expRatio_small.txt]] に置き換えてください。
 * 8. [[Gene Ontology 解析|https://github.com/nibb-gitc/gitc2025sep-rnaseq/blob/main/textbook/8_GO%E8%A7%A3%E6%9E%90.pdf]]
 
 

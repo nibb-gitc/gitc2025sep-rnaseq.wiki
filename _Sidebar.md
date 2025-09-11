@@ -10,7 +10,7 @@
 * [[よくある質問|FAQ]]
 * [[正誤表|Errata]]
 * 受講後アンケート
-  * [[受講生の方|]]
+  * [[受講生の方|https://forms.gle/B6BHrU9rvaL7498i6]]
   * [[聴講生の方|https://forms.gle/xgCiRR5mEHXpKPuG9]]
 
 ## 参考
